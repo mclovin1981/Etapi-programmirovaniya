@@ -36,6 +36,7 @@ body {
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   letter-spacing: 0.01em;
+  overflow-x: hidden;
 }
 
 img {
@@ -53,6 +54,7 @@ a {
 ul,
 ol {
   padding-left: 0;
+  list-style: none;
 }
 
 code {
@@ -133,6 +135,41 @@ code {
   color: var(--text-1);
 }
 
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 110;
+  position: relative;
+}
+
+.burger__line {
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transition: var(--tr);
+  border-radius: 2px;
+}
+
+.burger--active .burger__line:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.burger--active .burger__line:nth-child(2) {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.burger--active .burger__line:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
 .btn {
   display: inline-flex;
   padding: 14px 30px;
@@ -144,6 +181,8 @@ code {
   border-radius: var(--r);
   transition: background var(--tr), transform var(--tr);
   letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
 }
 
 .btn:hover {
@@ -230,46 +269,6 @@ code {
   inset: 0;
   background: linear-gradient(to right, var(--bg) 0%, transparent 40%);
   z-index: 1;
-}
-
-/* ============================================================
-   BURGER MENU — СТИЛИЗОВАННЫЙ ПОД ТЕМУ
-   ============================================================ */
-.burger {
-  display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 32px;
-  height: 22px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 110;
-  position: relative;
-}
-
-.burger__line {
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  transition: var(--tr);
-  border-radius: 2px;
-}
-
-.burger--active .burger__line:nth-child(1) {
-  transform: translateY(10px) rotate(45deg);
-  background: var(--accent);
-}
-
-.burger--active .burger__line:nth-child(2) {
-  opacity: 0;
-  transform: scale(0);
-}
-
-.burger--active .burger__line:nth-child(3) {
-  transform: translateY(-10px) rotate(-45deg);
-  background: var(--accent);
 }
 
 .eyebrow {
@@ -444,6 +443,7 @@ code {
   border-radius: var(--rl);
   padding: 30px 32px;
   transition: border-color var(--tr);
+  height: 100%;
 }
 
 .topic-card:hover {
@@ -621,6 +621,7 @@ code {
   border-radius: var(--rl);
   padding: 30px 26px;
   transition: border-color var(--tr);
+  height: 100%;
 }
 
 .pillar-card:hover {
@@ -680,11 +681,13 @@ code {
   margin-bottom: 16px;
 }
 
+/* ========== ИСПРАВЛЕННЫЙ БЛОК PHP И RUBY ========== */
 .script-lang-block {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
   margin-bottom: 44px;
+  align-items: stretch;
 }
 
 .script-lang-card {
@@ -695,6 +698,7 @@ code {
   display: flex;
   flex-direction: column;
   transition: border-color var(--tr);
+  height: 100%;
 }
 
 .script-lang-card:hover {
@@ -703,7 +707,9 @@ code {
 
 .script-lang-card--wide {
   grid-column: span 2;
+  display: flex;
   flex-direction: row;
+  min-height: auto;
 }
 
 .script-lang-card__img {
@@ -712,15 +718,18 @@ code {
 }
 
 .script-lang-card:not(.script-lang-card--wide) .script-lang-card__img {
-  height: 170px;
+  height: 180px;
 }
 
 .script-lang-card--wide .script-lang-card__img {
-  width: 40%;
-  min-height: 280px;
+  width: 35%;
+  min-height: 100%;
 }
 
 .script-lang-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0.55;
   filter: saturate(0.45);
   transition: transform 0.6s ease;
@@ -735,26 +744,30 @@ code {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  justify-content: center;
+  justify-content: flex-start;
+  flex: 1;
 }
 
 .script-lang-card__body h3 {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-1);
+  margin: 0 0 8px 0;
 }
 
 .script-lang-card__body h4 {
   font-size: 0.86rem;
   font-weight: 700;
-  color: var(--text-1);
-  margin-top: 10px;
+  color: var(--accent);
+  margin: 8px 0 4px 0;
+  letter-spacing: 0.05em;
 }
 
 .script-lang-card__body p {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-2);
-  line-height: 1.78;
+  line-height: 1.7;
+  margin: 0;
 }
 
 .ds-block {
@@ -775,11 +788,13 @@ code {
 
 .ds-main__img {
   overflow: hidden;
+  min-height: 300px;
 }
 
 .ds-main__img img {
+  width: 100%;
   height: 100%;
-  min-height: 300px;
+  object-fit: cover;
   opacity: 0.55;
   filter: saturate(0.45);
 }
@@ -955,6 +970,7 @@ code {
   line-height: 1.5;
 }
 
+/* ========== АДАПТИВНОСТЬ ========== */
 @media (max-width: 1100px) {
   .pillars-grid {
     grid-template-columns: 1fr 1fr;
@@ -974,22 +990,23 @@ code {
   .nav__links a {
     font-size: 0.7rem;
   }
+  
   .script-lang-card--wide {
     flex-direction: column;
   }
   .script-lang-card--wide .script-lang-card__img {
     width: 100%;
     min-height: 220px;
+    height: 220px;
   }
+  
   .ds-main {
     grid-template-columns: 1fr;
   }
   .ds-main__img {
     min-height: 250px;
   }
-  .ds-main__img img {
-    min-height: 250px;
-  }
+  
   .impact-layout {
     grid-template-columns: 1fr;
   }
@@ -1003,7 +1020,10 @@ code {
     font-size: 16px;
   }
   
-  /* Бургер меню */
+  .container {
+    padding: 0 20px;
+  }
+  
   .burger {
     display: flex;
   }
@@ -1018,7 +1038,6 @@ code {
     height: 100vh;
     background: rgba(22, 26, 34, 0.98);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -1026,30 +1045,6 @@ code {
     transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 100;
     border-left: 1px solid rgba(79, 142, 255, 0.2);
-    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
-  }
-  
-  .nav__links::before {
-    content: "МЕНЮ";
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    position: absolute;
-    top: 40px;
-    left: 40px;
-    opacity: 0.5;
-  }
-  
-  .nav__links::after {
-    content: "</>";
-    font-family: var(--mono);
-    font-size: 1.5rem;
-    color: var(--accent);
-    opacity: 0.1;
-    position: absolute;
-    bottom: 40px;
-    right: 40px;
   }
   
   .nav__links--active {
@@ -1057,44 +1052,17 @@ code {
   }
   
   .nav__links a {
-    font-size: 1.2rem;
+    font-size: 1rem;
     color: var(--text-1);
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    position: relative;
-    padding: 8px 0;
-    transition: all 0.3s ease;
-  }
-  
-  .nav__links a::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--accent);
-    transition: width 0.3s ease;
-  }
-  
-  .nav__links a:hover {
-    color: var(--accent);
-    transform: translateX(5px);
-  }
-  
-  .nav__links a:hover::before {
-    width: 100%;
   }
   
   .no-scroll {
     overflow: hidden;
   }
   
-  /* Остальные стили для мобильной версии */
-  .container {
-    padding: 0 20px;
-  }
   .hero {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -1105,6 +1073,7 @@ code {
   .hero__content {
     padding: 120px 24px 80px;
   }
+  
   .two-col {
     grid-template-columns: 1fr;
   }
@@ -1122,28 +1091,23 @@ code {
   }
   .script-lang-block {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
-  .ds-main {
-    grid-template-columns: 1fr;
+  .script-lang-card--wide {
+    grid-column: span 1;
   }
-  .ds-main__img {
-    min-height: 220px;
+  
+  .section {
+    padding: 72px 0;
   }
-  .impact-layout {
-    grid-template-columns: 1fr;
-  }
-  .impact-img {
-    height: 260px;
-  }
-  .footer .container {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  
   .final-quote {
     padding: 32px 24px;
   }
-  .section {
-    padding: 72px 0;
+  
+  .footer .container {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -1159,7 +1123,6 @@ code {
   }
   .lead {
     font-size: 1rem;
-    line-height: 1.8;
   }
   .btn {
     padding: 12px 24px;
@@ -1167,8 +1130,7 @@ code {
   }
   .topic-card,
   .summary-box,
-  .modern-card,
-  .final-quote {
+  .modern-card {
     padding: 24px 20px;
   }
   .lang-card4__top {
@@ -1192,14 +1154,8 @@ code {
   .evo-card {
     padding: 22px 20px;
   }
-  .evo-card h4 {
-    font-size: 1rem;
-  }
   .ds-main__body {
     padding: 24px 20px;
-  }
-  .ds-main__body h3 {
-    font-size: 1.1rem;
   }
   .final-quote p {
     font-size: 1.2rem;
@@ -1207,28 +1163,25 @@ code {
   .closing-text {
     font-size: 1rem;
   }
-  .footer__logo {
-    font-size: 1rem;
+  .impact-img {
+    height: 260px;
   }
   
-  /* Уменьшаем размеры бургер-меню на маленьких экранах */
+  .script-lang-card__body {
+    padding: 20px;
+  }
+  .script-lang-card__body h3 {
+    font-size: 1.1rem;
+  }
+  .script-lang-card__body p {
+    font-size: 0.88rem;
+  }
+  
   .nav__links {
     width: 100%;
     max-width: none;
   }
-  
   .nav__links a {
-    font-size: 1rem;
-  }
-  
-  .nav__links::before {
-    left: 20px;
-    font-size: 0.6rem;
-  }
-  
-  .nav__links::after {
-    bottom: 30px;
-    right: 20px;
-    font-size: 1.2rem;
+    font-size: 0.95rem;
   }
 }
